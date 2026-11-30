@@ -2,7 +2,7 @@ import type { HubApi } from "../shared/types";
 
 declare global {
   interface Window {
-    hub: HubApi & { screenshot: boolean; ready(): void };
+    hub: HubApi & { screenshot: boolean; page: string; advanced: boolean; ready(): void };
   }
 }
 

@@ -4,15 +4,18 @@
 //   victorios-hub --welcome    the same, as the welcome screen shown at first logon
 //   victorios-hub --demo       sample data and simulated changes (development, screenshots)
 //   victorios-hub --demo --screenshot out.png [--welcome]
-//                              render once, save a PNG, quit (the screenshot test)
+//                              render once, save a PNG, quit (the screenshot test);
+//                              --page <group> opens a section first (e.g. themes, apps);
+//                              --advanced starts in advanced mode
 //
 // The page has no Node access: it talks to this process only through the preload's
 // window.hub API, and this process only runs `victorios-features` (via pkexec for changes).
 import { app, BrowserWindow, ipcMain, nativeTheme, shell } from "electron";
-import { execFile } from "child_process";
+import { execFile, spawn } from "child_process";
 import * as fs from "fs";
 import * as path from "path";
-import { demoBackend, systemBackend, type Backend } from "./backend";
+import { demoBackend, demoThemes, systemBackend, type Backend } from "./backend";
+import { applyTheme, listThemes } from "./themes";
 
 const argv = process.argv.slice(1);
 const flag = (name: string) => argv.includes(name);
@@ -56,6 +59,8 @@ function createWindow() {
         `--hub-welcome=${welcome ? 1 : 0}`,
         `--hub-demo=${demo ? 1 : 0}`,
         `--hub-screenshot=${screenshot ? 1 : 0}`,
+        `--hub-page=${option("--page") ?? ""}`,
+        `--hub-advanced=${flag("--advanced") ? 1 : 0}`,
       ],
     },
   });
@@ -74,17 +79,36 @@ function createWindow() {
 }
 
 ipcMain.handle("hub:list", () => backend.list());
+// a feature id, optionally with parts: "steam", "-wine", "steam@apt:steam-devices+flatpak:a.b.C"
+const CHANGE = /^-?[a-z0-9-]+(@[\w.:+-]+)?$/;   // the backend checks the parts exist
 ipcMain.handle("hub:apply", async (e, changes: unknown) => {
-  if (!Array.isArray(changes) || !changes.every((c) => typeof c === "string" && /^-?[a-z0-9-]+$/.test(c))) {
+  if (!Array.isArray(changes) || !changes.every((c) => typeof c === "string" && CHANGE.test(c))) {
     throw new Error("bad change list");
   }
-  return backend.apply(changes as string[], (p) => e.sender.send("hub:progress", p));
+  return backend.apply(changes as string[], (p) => e.sender.send("hub:progress", p),
+                       (line) => e.sender.send("hub:log", line));
+});
+ipcMain.handle("hub:retry-queue", (e) =>
+  backend.retryQueue((p) => e.sender.send("hub:progress", p), (line) => e.sender.send("hub:log", line)));
+ipcMain.handle("hub:unqueue", (_e, id: unknown) => {
+  if (typeof id !== "string" || !/^[a-z0-9-]+$/.test(id)) throw new Error("bad feature id");
+  return backend.unqueue(id);
 });
 ipcMain.handle("hub:restart", () => {
   if (demo) return;
   execFile("systemctl", ["reboot"]);
 });
+ipcMain.handle("hub:themes", () => (demo ? demoThemes(appRoot) : listThemes()));
+ipcMain.handle("hub:apply-theme", async (_e, id: unknown) => {
+  if (typeof id !== "string" || !/^[\w.-]+$/.test(id)) throw new Error("bad theme id");
+  if (demo) return;
+  await applyTheme(id);
+});
 ipcMain.on("hub:close", () => win?.close());
+ipcMain.on("hub:discover", () => {
+  if (demo) return;
+  spawn("plasma-discover", [], { detached: true, stdio: "ignore" }).on("error", () => undefined).unref();
+});
 // The screenshot test: the page says when its entrance animations are done.
 ipcMain.on("hub:ready", async () => {
   if (!screenshot || !win) return;

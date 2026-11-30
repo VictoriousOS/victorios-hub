@@ -1,13 +1,16 @@
 import type { IconType } from "react-icons";
 import {
-  FaAndroid, FaBoxOpen, FaChartLine, FaCloud, FaCompactDisc, FaCube, FaDesktop, FaFileWord,
-  FaGamepad, FaGauge, FaGlobe, FaHeadset, FaKeyboard, FaLayerGroup, FaLightbulb, FaMicrochip,
-  FaPuzzlePiece, FaRocket, FaRotate, FaServer, FaShieldHalved, FaSliders, FaSteam, FaToolbox,
-  FaVideo, FaWandMagicSparkles, FaWineGlass,
+  FaAndroid, FaBolt, FaBoxOpen, FaBrush, FaChartLine, FaCloud, FaCode, FaCompactDisc, FaCube,
+  FaDesktop, FaDiscord, FaDownload, FaFileWord, FaFilm, FaGamepad, FaGauge, FaGlobe, FaGooglePlay,
+  FaHeadset, FaImage, FaKey, FaKeyboard, FaLayerGroup, FaLightbulb, FaMicrochip, FaMusic,
+  FaNetworkWired, FaPaperPlane, FaPenNib, FaPlay, FaPuzzlePiece, FaRocket, FaRotate, FaServer,
+  FaShieldHalved, FaSignal, FaSliders, FaSpotify, FaSteam, FaStore, FaToolbox, FaTv, FaUsers,
+  FaVideo, FaWandMagicSparkles, FaWaveSquare, FaWindowRestore, FaWineGlass, FaComments, FaNoteSticky,
+  FaShip, FaSatelliteDish, FaUsb, FaCubes, FaPalette, FaClockRotateLeft,
 } from "react-icons/fa6";
 
 // Group and feature icons. Brand marks are used only to name a third-party app (Steam,
-// Android); nothing here is a Microsoft logo.
+// Android, Discord, Spotify, Google Play); nothing here is a Microsoft logo.
 export const groupIcons: Record<string, IconType> = {
   all: FaLayerGroup,
   recommended: FaShieldHalved,
@@ -15,11 +18,15 @@ export const groupIcons: Record<string, IconType> = {
   controllers: FaHeadset,
   windows: FaDesktop,
   android: FaAndroid,
+  apps: FaStore,
   tools: FaToolbox,
+  themes: FaPalette,
+  queue: FaClockRotateLeft,
 };
 
 export const featureIcons: Record<string, IconType> = {
   drivers: FaMicrochip,
+  "nvidia-open": FaBolt,
   codecs: FaCompactDisc,
   "auto-updates": FaRotate,
   steam: FaSteam,
@@ -28,17 +35,45 @@ export const featureIcons: Record<string, IconType> = {
   heroic: FaRocket,
   protonup: FaWandMagicSparkles,
   obs: FaVideo,
+  sunshine: FaSatelliteDish,
+  lact: FaSliders,
   xpadneo: FaGamepad,
   xone: FaGamepad,
   "input-remapper": FaKeyboard,
+  opentabletdriver: FaPenNib,
   openrgb: FaLightbulb,
   openrazer: FaSliders,
+  displaylink: FaUsb,
+  "hdmi-cec": FaTv,
   wine: FaWineGlass,
   bottles: FaBoxOpen,
+  winboat: FaShip,
   edge: FaGlobe,
+  teams: FaUsers,
   onlyoffice: FaFileWord,
   onedrive: FaCloud,
+  "active-directory": FaNetworkWired,
+  "live-wallpapers": FaFilm,
   waydroid: FaAndroid,
+  "google-play": FaGooglePlay,
+  "app-discord": FaDiscord,
+  "app-spotify": FaSpotify,
+  "app-chrome": FaGlobe,
+  "app-zoom": FaVideo,
+  "app-slack": FaComments,
+  "app-telegram": FaPaperPlane,
+  "app-signal": FaSignal,
+  "app-element": FaComments,
+  "app-vlc": FaPlay,
+  "app-gimp": FaImage,
+  "app-krita": FaBrush,
+  "app-kdenlive": FaFilm,
+  "app-blender": FaCubes,
+  "app-vscode": FaCode,
+  "app-obsidian": FaNoteSticky,
+  "app-bitwarden": FaKey,
+  "app-qbittorrent": FaDownload,
+  "app-easyeffects": FaWaveSquare,
   containers: FaCube,
   "virtual-machines": FaServer,
   "app-tools": FaPuzzlePiece,
@@ -46,4 +81,5 @@ export const featureIcons: Record<string, IconType> = {
   hardinfo: FaMicrochip,
 };
 
-export const fallbackIcon = FaPuzzlePiece;
+export const fallbackIcon = FaWindowRestore;
+export const musicIcon = FaMusic;

@@ -39,7 +39,7 @@
     "productName": "VictoriOS Hub",
     "executableName": "victorios-hub",
     "directories": { "output": "release" },
-    "files": ["dist/**/*", "tests/demo-catalog.json", "package.json"],
+    "files": ["dist/**/*", "tests/demo-catalog.json", "tests/demo-themes/*", "package.json"],
     "linux": { "target": ["dir"], "category": "Settings" }
   }
 }

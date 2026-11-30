@@ -2,6 +2,8 @@ import { Badge, Box, Flex, HStack, Switch, Text } from "@chakra-ui/react";
 import { AnimatePresence, motion, useMotionTemplate, useMotionValue } from "framer-motion";
 import type { Feature } from "../../shared/types";
 import { featureIcons, fallbackIcon } from "../icons";
+import { Components } from "./Components";
+import { t } from "../i18n";
 
 // each group its own corner of the sky
 const groupGradients: Record<string, [string, string]> = {
@@ -15,17 +17,23 @@ const groupGradients: Record<string, [string, string]> = {
 
 interface Props {
   feature: Feature;
+  needsNames: string[];  // names of the features it turns on too
   wanted: boolean;     // what the switch shows
   current: boolean;    // what the system has (or has queued)
   index: number;
   onToggle(on: boolean): void;
+  advanced: boolean;
+  partsWanted: Record<string, boolean>;          // advanced mode: parts switched by hand
+  onTogglePart(componentId: string, on: boolean): void;
+  partsChanging: boolean;                        // some parts differ from the system
 }
 
-export function FeatureCard({ feature: f, wanted, current, index, onToggle }: Props) {
+export function FeatureCard({ feature: f, needsNames, wanted, current, index, onToggle, advanced, partsWanted,
+                             onTogglePart, partsChanging }: Props) {
   const Icon = featureIcons[f.id] ?? fallbackIcon;
   const [from, to] = groupGradients[f.group] ?? ["#818cf8", "#8b5cf6"];
   const locked = current && !f.removable;
-  const changing = wanted !== current;
+  const changing = wanted !== current || partsChanging;
   // a soft spotlight that follows the pointer across the card
   const mx = useMotionValue(-200);
   const my = useMotionValue(-200);
@@ -97,6 +105,14 @@ export function FeatureCard({ feature: f, wanted, current, index, onToggle }: Pr
             </Box>
           </Flex>
           <Text fontSize="sm" color="fg.muted" lineHeight="1.5">{f.description}</Text>
+          {needsNames.length > 0 && (
+            <Text fontSize="xs" color="fg.subtle">{t("alsoTurnsOn", { names: needsNames.join(", ") })}</Text>
+          )}
+          <AnimatePresence>
+            {advanced && f.components.length > 0 && (
+              <Components feature={f} wanted={partsWanted} onToggle={onTogglePart} />
+            )}
+          </AnimatePresence>
         </Flex>
       </Box>
     </motion.div>
@@ -106,11 +122,11 @@ export function FeatureCard({ feature: f, wanted, current, index, onToggle }: Pr
 function StatusBadge({ feature: f, wanted, current }: { feature: Feature; wanted: boolean; current: boolean }) {
   let label: string | null = null;
   let palette = "gray";
-  if (wanted && !current) { label = "Will be added"; palette = "green"; }
-  else if (!wanted && current) { label = "Will be removed"; palette = "orange"; }
-  else if (f.pending === "on") { label = "Waiting for internet"; palette = "yellow"; }
-  else if (f.status === "on") { label = f.removable ? "Installed" : "Installed · always on"; palette = "blue"; }
-  else if (f.status === "partial") { label = "Partly installed"; palette = "yellow"; }
+  if (wanted && !current) { label = t("willBeAdded"); palette = "green"; }
+  else if (!wanted && current) { label = t("willBeRemoved"); palette = "orange"; }
+  else if (f.pending === "on") { label = t("waitingInternet"); palette = "yellow"; }
+  else if (f.status === "on") { label = f.removable ? t("installed") : t("installedAlwaysOn"); palette = "blue"; }
+  else if (f.status === "partial") { label = t("partlyInstalled"); palette = "yellow"; }
   return (
     <AnimatePresence mode="popLayout">
       {label && (
@@ -120,7 +136,7 @@ function StatusBadge({ feature: f, wanted, current }: { feature: Feature; wanted
       )}
       {f.restart && wanted && !current && (
         <motion.span key="restart" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <Badge colorPalette="purple" variant="subtle" size="sm" rounded="full">Restart needed</Badge>
+          <Badge colorPalette="purple" variant="subtle" size="sm" rounded="full">{t("restartNeeded")}</Badge>
         </motion.span>
       )}
     </AnimatePresence>

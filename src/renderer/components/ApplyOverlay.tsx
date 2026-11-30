@@ -2,15 +2,18 @@ import { Box, Button, Flex, Heading, Spinner, Text, VStack } from "@chakra-ui/re
 import { AnimatePresence, motion } from "framer-motion";
 import { FaCheck, FaClock, FaPowerOff, FaTriangleExclamation, FaXmark } from "react-icons/fa6";
 import type { ApplyResult, Feature, Progress } from "../../shared/types";
+import { t } from "../i18n";
 
 export interface ApplyState {
-  changes: string[];                       // "id" / "-id"
+  changes: string[];                       // "id" / "-id" / "id@part+part"
+  log: string[];                           // every output line (shown in advanced mode)
   progress: Record<string, Progress>;
   result: ApplyResult | null;
 }
 
 interface Props {
   state: ApplyState | null;
+  advanced?: boolean;
   features: Record<string, Feature>;
   onClose(): void;
   onRestart(): void;
@@ -19,7 +22,11 @@ interface Props {
 const R = 54;
 const CIRC = 2 * Math.PI * R;
 
-export function ApplyOverlay({ state, features, onClose, onRestart }: Props) {
+/** The feature id of a change token. */
+export const changeId = (c: string) => c.replace(/^-/, "").split("@")[0];
+const changeParts = (c: string) => c.split("@")[1]?.split("+").length ?? 0;
+
+export function ApplyOverlay({ state, features, onClose, onRestart, advanced = false }: Props) {
   return (
     <AnimatePresence>
       {state && (
@@ -35,12 +42,13 @@ export function ApplyOverlay({ state, features, onClose, onRestart }: Props) {
             animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
             transition={{ type: "spring", stiffness: 260, damping: 24 }}
-            style={{ position: "relative", width: "min(560px, 92vw)" }}
+            style={{ position: "relative", width: advanced ? "min(760px, 94vw)" : "min(560px, 92vw)" }}
           >
             <Box rounded="3xl" bg="glass" backdropFilter="blur(30px) saturate(1.5)" borderWidth="1px"
                  borderColor="glassBorder" shadow="2xl" p="8">
               {state.result ? <Finished state={state} features={features} onClose={onClose} onRestart={onRestart} />
                             : <Working state={state} features={features} />}
+              {advanced && <LogConsole lines={state.log} />}
             </Box>
           </motion.div>
         </motion.div>
@@ -50,7 +58,7 @@ export function ApplyOverlay({ state, features, onClose, onRestart }: Props) {
 }
 
 function overall(state: ApplyState) {
-  const ids = state.changes.map((c) => c.replace(/^-/, ""));
+  const ids = state.changes.map(changeId);
   const sum = ids.reduce((s, id) => s + Math.max(0, state.progress[id]?.percent ?? 0), 0);
   return ids.length ? Math.round(sum / ids.length) : 0;
 }
@@ -58,7 +66,7 @@ function overall(state: ApplyState) {
 function Working({ state, features }: { state: ApplyState; features: Record<string, Feature> }) {
   const pct = overall(state);
   const started = Object.keys(state.progress).length > 0;
-  const currentId = [...state.changes].map((c) => c.replace(/^-/, "")).find((id) => {
+  const currentId = state.changes.map(changeId).find((id) => {
     const p = state.progress[id];
     return p && p.percent >= 0 && p.percent < 100;
   });
@@ -96,10 +104,10 @@ function Working({ state, features }: { state: ApplyState; features: Record<stri
         </Flex>
       </Box>
       <VStack gap="1">
-        <Heading size="md" textAlign="center">Please wait while VictoriOS makes changes to features</Heading>
+        <Heading size="md" textAlign="center">{t("pleaseWait", { name: "VictoriOS" })}</Heading>
         <Text fontSize="sm" color="fg.muted" textAlign="center" minH="5">
-          {!started ? "Waiting for permission…" :
-            current ? `${features[current.id]?.name ?? current.id}: ${current.text}` : "Finishing up…"}
+          {!started ? t("waitingPermission") :
+            current ? `${features[current.id]?.name ?? current.id}: ${current.text}` : t("finishing")}
         </Text>
       </VStack>
       <ChangeList state={state} features={features} />
@@ -111,7 +119,8 @@ function ChangeList({ state, features }: { state: ApplyState; features: Record<s
   return (
     <VStack align="stretch" gap="1.5" w="full" maxH="220px" overflowY="auto">
       {state.changes.map((c, i) => {
-        const id = c.replace(/^-/, "");
+        const id = changeId(c);
+        const parts = changeParts(c);
         const p = state.progress[id];
         const failed = state.result?.failed.some((f) => f.id === id) || (p && p.percent < 0);
         const queued = state.result?.queued.includes(id);
@@ -128,8 +137,11 @@ function ChangeList({ state, features }: { state: ApplyState; features: Record<s
                     </motion.div>
                   ) : p ? <Spinner size="xs" color="accent" /> : <Box w="2" h="2" rounded="full" bg="fg.subtle" />}
               </Box>
-              <Text fontSize="sm" flex="1">{features[id]?.name ?? id}</Text>
-              <Text fontSize="xs" color="fg.muted">{c.startsWith("-") ? "Remove" : "Add"}</Text>
+              <Text fontSize="sm" flex="1">
+                {features[id]?.name ?? id}
+                {parts > 0 && <Text as="span" color="fg.subtle" fontSize="xs"> · {t("partsCount", { n: parts })}</Text>}
+              </Text>
+              <Text fontSize="xs" color="fg.muted">{c.startsWith("-") ? t("remove") : t("add")}</Text>
             </Flex>
           </motion.div>
         );
@@ -163,7 +175,7 @@ function Burst() {
 
 function Finished({ state, features, onClose, onRestart }: Props & { state: ApplyState }) {
   const r = state.result!;
-  const restart = r.ok && state.changes.some((c) => !c.startsWith("-") && features[c]?.restart && !r.queued.includes(c));
+  const restart = r.ok && state.changes.some((c) => !c.startsWith("-") && features[changeId(c)]?.restart && !r.queued.includes(changeId(c)));
   const bad = r.failed.length > 0;
   return (
     <VStack gap="5">
@@ -181,13 +193,12 @@ function Finished({ state, features, onClose, onRestart }: Props & { state: Appl
       </Box>
       <VStack gap="1">
         <Heading size="lg" textAlign="center">
-          {bad ? "Some changes couldn't be made" : "VictoriOS completed the requested changes"}
+          {bad ? t("someFailed") : t("completed", { name: "VictoriOS" })}
         </Heading>
-        {restart && <Text color="fg.muted" textAlign="center">Restart your computer to finish installing them.</Text>}
+        {restart && <Text color="fg.muted" textAlign="center">{t("restartToFinish")}</Text>}
         {r.queued.length > 0 && (
           <Text color="fg.muted" textAlign="center">
-            {r.queued.length === 1 ? "One feature" : `${r.queued.length} features`} will be turned on as soon as
-            this computer is connected to the internet.
+            {r.queued.length === 1 ? t("queuedOne") : t("queuedMany", { n: r.queued.length })}
           </Text>
         )}
       </VStack>
@@ -200,13 +211,25 @@ function Finished({ state, features, onClose, onRestart }: Props & { state: Appl
       <Flex gap="3">
         {restart ? (
           <>
-            <Button variant="outline" rounded="full" onClick={onClose}>Don't restart</Button>
-            <Button rounded="full" colorPalette="blue" onClick={onRestart}><FaPowerOff /> Restart now</Button>
+            <Button variant="outline" rounded="full" onClick={onClose}>{t("dontRestart")}</Button>
+            <Button rounded="full" colorPalette="blue" onClick={onRestart}><FaPowerOff /> {t("restartNow")}</Button>
           </>
         ) : (
-          <Button rounded="full" colorPalette="blue" px="8" onClick={onClose}>Done</Button>
+          <Button rounded="full" colorPalette="blue" px="8" onClick={onClose}>{t("done")}</Button>
         )}
       </Flex>
     </VStack>
+  );
+}
+
+/** Advanced mode: the raw output of apt, flatpak, DKMS and the setup scripts, as it happens. */
+function LogConsole({ lines }: { lines: string[] }) {
+  return (
+    <Box mt="5" rounded="lg" bg="rgba(0,0,0,0.45)" borderWidth="1px" borderColor="glassBorder" p="3" maxH="200px"
+         overflowY="auto" fontFamily="mono" fontSize="2xs" color="#b9c6ff" whiteSpace="pre-wrap"
+         ref={(el: HTMLDivElement | null) => { if (el) el.scrollTop = el.scrollHeight; }}>
+      <Text fontSize="2xs" color="fg.subtle" mb="1">{t("log")}</Text>
+      {lines.length === 0 ? "…" : lines.slice(-400).join("\n")}
+    </Box>
   );
 }

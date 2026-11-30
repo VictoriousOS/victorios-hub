@@ -1,6 +1,7 @@
 import { Box, Button, Flex, Text } from "@chakra-ui/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FaArrowRight, FaRotateLeft } from "react-icons/fa6";
+import { t } from "../i18n";
 
 interface Props {
   add: string[];
@@ -13,8 +14,8 @@ interface Props {
 export function ChangesBar({ add, remove, onApply, onDiscard }: Props) {
   const n = add.length + remove.length;
   const parts = [
-    add.length ? `${add.length} to add` : "",
-    remove.length ? `${remove.length} to remove` : "",
+    add.length ? t("toAdd", { n: add.length }) : "",
+    remove.length ? t("toRemove", { n: remove.length }) : "",
   ].filter(Boolean);
   return (
     <AnimatePresence>
@@ -34,11 +35,11 @@ export function ChangesBar({ add, remove, onApply, onDiscard }: Props) {
             </motion.div>
             <Text fontSize="sm" fontWeight="medium">{parts.join(", ")}</Text>
             <Button size="sm" variant="ghost" rounded="full" onClick={onDiscard}>
-              <FaRotateLeft /> Discard
+              <FaRotateLeft /> {t("discard")}
             </Button>
             <Button size="sm" rounded="full" onClick={onApply} color="white"
                     style={{ background: "linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899)" }}>
-              Apply changes <FaArrowRight />
+              {t("applyChanges")} <FaArrowRight />
             </Button>
           </Flex>
         </motion.div>

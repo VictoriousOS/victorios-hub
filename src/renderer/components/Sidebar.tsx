@@ -1,16 +1,19 @@
-import { Box, Flex, Text, VStack } from "@chakra-ui/react";
+import { Box, Flex, Switch, Text, VStack } from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import type { Group } from "../../shared/types";
 import { FaStar } from "react-icons/fa6";
 import { groupIcons, fallbackIcon } from "../icons";
+import { t } from "../i18n";
 
 interface Props {
   groups: (Group & { count: number; on: number })[];
   current: string;
   onSelect(id: string): void;
+  advanced: boolean;
+  onAdvanced(on: boolean): void;
 }
 
-export function Sidebar({ groups, current, onSelect }: Props) {
+export function Sidebar({ groups, current, onSelect, advanced, onAdvanced }: Props) {
   return (
     <VStack align="stretch" gap="1" w="250px" flexShrink={0} p="4" pt="6"
             bg="glass" borderRightWidth="1px" borderColor="glassBorder" backdropFilter="blur(24px)"
@@ -31,7 +34,7 @@ export function Sidebar({ groups, current, onSelect }: Props) {
         </motion.div>
         <Box>
           <Text fontWeight="semibold" lineHeight="1.1">VictoriOS Hub</Text>
-          <Text fontSize="xs" color="fg.muted">Chart your system</Text>
+          <Text fontSize="xs" color="fg.muted">{t("tagline")}</Text>
         </Box>
       </Flex>
       {groups.map((g, i) => {
@@ -70,6 +73,15 @@ export function Sidebar({ groups, current, onSelect }: Props) {
           </motion.div>
         );
       })}
+      <Box flex="1" />
+      <Box px="3" pt="3" borderTopWidth="1px" borderColor="glassBorder">
+        <Switch.Root size="sm" colorPalette="purple" checked={advanced} onCheckedChange={(d) => onAdvanced(d.checked)}>
+          <Switch.HiddenInput />
+          <Switch.Control><Switch.Thumb /></Switch.Control>
+          <Switch.Label fontSize="sm">{t("advanced")}</Switch.Label>
+        </Switch.Root>
+        <Text fontSize="xs" color="fg.subtle" mt="1">{t("advancedHint")}</Text>
+      </Box>
     </VStack>
   );
 }

@@ -12,18 +12,23 @@
   },
   {
    "id": "controllers",
-   "name": "Controllers and peripherals",
-   "description": "Drivers and tools for game controllers, RGB lighting and gaming mice and keyboards."
+   "name": "Controllers and devices",
+   "description": "Game controllers, drawing tablets, RGB lighting, docks and TVs."
   },
   {
    "id": "windows",
    "name": "Windows programs",
-   "description": "Run Windows programs, and the Microsoft-compatible apps people expect."
+   "description": "Run Windows programs, and the Microsoft apps and services people expect."
   },
   {
    "id": "android",
    "name": "Android apps",
    "description": "Run Android apps in windows on the desktop."
+  },
+  {
+   "id": "apps",
+   "name": "Apps",
+   "description": "Popular apps from Flathub, ready to install."
   },
   {
    "id": "tools",
@@ -41,8 +46,46 @@
    "default": true,
    "removable": false,
    "restart": true,
+   "available": true,
+   "needs": [],
    "status": "on",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "script",
+     "kind": "script",
+     "name": "drivers",
+     "detail": "scripts/drivers.sh",
+     "status": "on",
+     "ours": true
+    }
+   ]
+  },
+  {
+   "id": "nvidia-open",
+   "group": "recommended",
+   "group_name": "Recommended",
+   "name": "NVIDIA open kernel modules",
+   "description": "Uses NVIDIA's open source kernel modules instead of the closed ones, with the same NVIDIA driver otherwise. Recommended by NVIDIA for GeForce RTX 20 series (Turing) and newer; older cards need the closed modules. Turning it off switches back. Only shown on computers with NVIDIA graphics.",
+   "default": false,
+   "removable": true,
+   "restart": true,
+   "available": false,
+   "needs": [
+    "drivers"
+   ],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "script",
+     "kind": "script",
+     "name": "nvidia-open",
+     "detail": "scripts/nvidia-open.sh",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "codecs",
@@ -53,8 +96,20 @@
    "default": true,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "on",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "apt:kubuntu-restricted-extras",
+     "kind": "apt",
+     "name": "kubuntu-restricted-extras",
+     "detail": "Ubuntu",
+     "status": "on",
+     "ours": true
+    }
+   ]
   },
   {
    "id": "auto-updates",
@@ -65,8 +120,20 @@
    "default": true,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "on",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "script",
+     "kind": "script",
+     "name": "auto-updates",
+     "detail": "scripts/auto-updates.sh",
+     "status": "on",
+     "ours": true
+    }
+   ]
   },
   {
    "id": "steam",
@@ -77,8 +144,28 @@
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "apt:steam-installer",
+     "kind": "apt",
+     "name": "steam-installer",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:steam-devices",
+     "kind": "apt",
+     "name": "steam-devices",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "gaming-tools",
@@ -89,8 +176,52 @@
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "partial",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "apt:gamemode",
+     "kind": "apt",
+     "name": "gamemode",
+     "detail": "Ubuntu",
+     "status": "on",
+     "ours": false
+    },
+    {
+     "id": "apt:mangohud",
+     "kind": "apt",
+     "name": "mangohud",
+     "detail": "Ubuntu",
+     "status": "on",
+     "ours": true
+    },
+    {
+     "id": "apt:gamescope",
+     "kind": "apt",
+     "name": "gamescope",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:vkbasalt",
+     "kind": "apt",
+     "name": "vkbasalt",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:goverlay",
+     "kind": "apt",
+     "name": "goverlay",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "lutris",
@@ -101,8 +232,20 @@
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "apt:lutris",
+     "kind": "apt",
+     "name": "lutris",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "heroic",
@@ -113,8 +256,20 @@
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": "on"
+   "pending": "on",
+   "components": [
+    {
+     "id": "flatpak:com.heroicgameslauncher.hgl",
+     "kind": "flatpak",
+     "name": "com.heroicgameslauncher.hgl",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "protonup",
@@ -125,80 +280,356 @@
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:net.davidotek.pupgui2",
+     "kind": "flatpak",
+     "name": "net.davidotek.pupgui2",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "obs",
    "group": "games",
    "group_name": "Games",
-   "name": "OBS Studio",
-   "description": "Record and stream your screen and games.",
+   "name": "OBS Studio with game capture",
+   "description": "Record and stream your screen and games. Includes OBS game capture (obs-vkcapture), which records Vulkan and OpenGL games directly: add \"Game Capture\" in OBS and start the game with obs-gamecapture (in Steam: obs-gamecapture %command% as a launch option).",
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:com.obsproject.Studio",
+     "kind": "flatpak",
+     "name": "com.obsproject.Studio",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "flatpak:com.obsproject.Studio.Plugin.OBSVkCapture",
+     "kind": "flatpak",
+     "name": "com.obsproject.Studio.Plugin.OBSVkCapture",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "script",
+     "kind": "script",
+     "name": "obs-vkcapture",
+     "detail": "scripts/obs-vkcapture.sh",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "sunshine",
+   "group": "games",
+   "group_name": "Games",
+   "name": "Sunshine game streaming",
+   "description": "Stream games and the desktop from this computer to a TV, phone, tablet or another PC with the Moonlight app. Set it up at https://localhost:47990 after turning it on; it starts when you log on.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "deb:sunshine",
+     "kind": "deb",
+     "name": "sunshine",
+     "detail": "https://github.com/SunshineStream/Sunshine/releases/download/v2026.914.233613/sunshine_2026.914.233613-1%2Bubuntu26.04_amd64.deb",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "script",
+     "kind": "script",
+     "name": "sunshine",
+     "detail": "scripts/sunshine.sh",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "lact",
+   "group": "games",
+   "group_name": "Games",
+   "name": "LACT graphics card control",
+   "description": "Fan curves, clock speeds, power limits and overclocking for AMD, NVIDIA and Intel graphics cards, and information about them.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "deb:lact",
+     "kind": "deb",
+     "name": "lact",
+     "detail": "https://github.com/ilya-zlobintsev/LACT/releases/download/v0.10.1/lact-0.10.1-0.amd64.ubuntu-2604.deb",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "script",
+     "kind": "script",
+     "name": "lact",
+     "detail": "scripts/lact.sh",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "xpadneo",
    "group": "controllers",
-   "group_name": "Controllers and peripherals",
+   "group_name": "Controllers and devices",
    "name": "Xbox Bluetooth controllers (xpadneo)",
    "description": "Full support for Xbox One and Series controllers over Bluetooth: rumble, triggers, battery level and correct button mapping. The driver is built for your kernel; with Secure Boot on, you may be asked to enroll a key at the next restart.",
    "default": false,
    "removable": true,
    "restart": true,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "script",
+     "kind": "script",
+     "name": "xpadneo",
+     "detail": "scripts/xpadneo.sh",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "xone",
    "group": "controllers",
-   "group_name": "Controllers and peripherals",
+   "group_name": "Controllers and devices",
    "name": "Xbox Wireless Adapter (xone)",
-   "description": "Driver for Microsoft's Xbox Wireless Adapter for Windows and for wired Xbox One and Series controllers. It downloads the adapter's firmware from Microsoft (Microsoft's terms of use apply). Older wired Xbox 360 controllers don't work while it is on.",
+   "description": "Driver for Microsoft's Xbox Wireless Adapter for Windows and for wired Xbox One and Series controllers, with xpad-noone so older Xbox and Xbox 360 controllers keep working. It downloads the adapter's firmware from Microsoft (Microsoft's terms of use apply).",
    "default": false,
    "removable": true,
    "restart": true,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "script",
+     "kind": "script",
+     "name": "xone",
+     "detail": "scripts/xone.sh",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "input-remapper",
    "group": "controllers",
-   "group_name": "Controllers and peripherals",
+   "group_name": "Controllers and devices",
    "name": "Input Remapper",
    "description": "Remap buttons on mice, keyboards and controllers, per device.",
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "apt:input-remapper",
+     "kind": "apt",
+     "name": "input-remapper",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "opentabletdriver",
+   "group": "controllers",
+   "group_name": "Controllers and devices",
+   "name": "OpenTabletDriver",
+   "description": "Drawing tablet driver for Wacom, Huion, XP-Pen, Gaomon and many more: pressure, button mapping and area settings, the same in every app. Starts when you log on.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "deb:opentabletdriver",
+     "kind": "deb",
+     "name": "opentabletdriver",
+     "detail": "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v0.6.8.1/opentabletdriver_0.6.8.1-1_x64.deb",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "script",
+     "kind": "script",
+     "name": "opentabletdriver",
+     "detail": "scripts/opentabletdriver.sh",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "openrgb",
    "group": "controllers",
-   "group_name": "Controllers and peripherals",
+   "group_name": "Controllers and devices",
    "name": "OpenRGB",
    "description": "Control RGB lighting on motherboards, RAM, graphics cards, keyboards and mice from many brands in one app.",
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "apt:openrgb",
+     "kind": "apt",
+     "name": "openrgb",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "openrazer",
    "group": "controllers",
-   "group_name": "Controllers and peripherals",
+   "group_name": "Controllers and devices",
    "name": "OpenRazer",
    "description": "Drivers for Razer keyboards, mice and headsets (lighting, DPI, battery). The driver is built for your kernel.",
    "default": false,
    "removable": true,
    "restart": true,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "apt:openrazer-meta",
+     "kind": "apt",
+     "name": "openrazer-meta",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "script",
+     "kind": "script",
+     "name": "openrazer",
+     "detail": "scripts/openrazer.sh",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "displaylink",
+   "group": "controllers",
+   "group_name": "Controllers and devices",
+   "name": "DisplayLink docks and adapters",
+   "description": "Driver for USB docks and display adapters with DisplayLink chips, from Synaptics' own repository. The driver is built for your kernel. Choosing it accepts Synaptics' DisplayLink license.",
+   "default": false,
+   "removable": true,
+   "restart": true,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "deb:synaptics-repository-keyring",
+     "kind": "deb",
+     "name": "synaptics-repository-keyring",
+     "detail": "https://www.synaptics.com/sites/default/files/Ubuntu/pool/stable/main/all/synaptics-repository-keyring.deb",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:displaylink-driver",
+     "kind": "apt",
+     "name": "displaylink-driver",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "hdmi-cec",
+   "group": "controllers",
+   "group_name": "Controllers and devices",
+   "name": "TV control (HDMI-CEC)",
+   "description": "Turns the TV off when this computer sleeps and back on when it wakes, and switches the TV to this computer, on graphics cards and adapters with HDMI-CEC.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "apt:cec-utils",
+     "kind": "apt",
+     "name": "cec-utils",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:v4l-utils",
+     "kind": "apt",
+     "name": "v4l-utils",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "script",
+     "kind": "script",
+     "name": "hdmi-cec",
+     "detail": "scripts/hdmi-cec.sh",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "wine",
@@ -209,8 +640,36 @@
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "on",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "apt:wine",
+     "kind": "apt",
+     "name": "wine",
+     "detail": "Ubuntu",
+     "status": "on",
+     "ours": true
+    },
+    {
+     "id": "apt:wine32:i386",
+     "kind": "apt",
+     "name": "wine32:i386",
+     "detail": "Ubuntu",
+     "status": "on",
+     "ours": true
+    },
+    {
+     "id": "apt:winetricks",
+     "kind": "apt",
+     "name": "winetricks",
+     "detail": "Ubuntu",
+     "status": "on",
+     "ours": true
+    }
+   ]
   },
   {
    "id": "bottles",
@@ -221,8 +680,76 @@
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:com.usebottles.bottles",
+     "kind": "flatpak",
+     "name": "com.usebottles.bottles",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "winboat",
+   "group": "windows",
+   "group_name": "Windows programs",
+   "name": "WinBoat",
+   "description": "Runs Windows itself in the background and shows Windows programs as normal windows on this desktop, for programs Wine can't run (Office, Adobe apps, ...). Needs a Windows installation image and license of your own, 4 GB of free memory and 32 GB of disk space.",
+   "default": false,
+   "removable": true,
+   "restart": true,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "deb:winboat",
+     "kind": "deb",
+     "name": "winboat",
+     "detail": "https://github.com/winboat-org/winboat/releases/download/v0.9.2/winboat-0.9.2-amd64.deb",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:docker.io",
+     "kind": "apt",
+     "name": "docker.io",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:docker-compose-v2",
+     "kind": "apt",
+     "name": "docker-compose-v2",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:freerdp3-x11",
+     "kind": "apt",
+     "name": "freerdp3-x11",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "script",
+     "kind": "script",
+     "name": "winboat",
+     "detail": "scripts/winboat.sh",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "edge",
@@ -233,8 +760,52 @@
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "repo",
+     "kind": "repo",
+     "name": "microsoft-edge",
+     "detail": "https://packages.microsoft.com/repos/edge",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:microsoft-edge-stable",
+     "kind": "apt",
+     "name": "microsoft-edge-stable",
+     "detail": "microsoft-edge",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "teams",
+   "group": "windows",
+   "group_name": "Windows programs",
+   "name": "Microsoft Teams",
+   "description": "Teams for Linux: an unofficial desktop app for Microsoft Teams, with notifications, screen sharing and a tray icon.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:com.github.IsmaelMartinez.teams_for_linux",
+     "kind": "flatpak",
+     "name": "com.github.IsmaelMartinez.teams_for_linux",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "onlyoffice",
@@ -245,20 +816,196 @@
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:org.onlyoffice.desktopeditors",
+     "kind": "flatpak",
+     "name": "org.onlyoffice.desktopeditors",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "onedrive",
    "group": "windows",
    "group_name": "Windows programs",
-   "name": "OneDrive sync",
-   "description": "Keeps a folder in sync with your Microsoft OneDrive (the open source onedrive client; sign in by running onedrive once in a terminal).",
+   "name": "OneDrive",
+   "description": "Keeps folders in sync with your Microsoft OneDrive, with OneDriveGUI to sign in, choose folders and see progress from the tray.",
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "apt:onedrive",
+     "kind": "apt",
+     "name": "onedrive",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:libfuse2t64",
+     "kind": "apt",
+     "name": "libfuse2t64",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "script",
+     "kind": "script",
+     "name": "onedrive",
+     "detail": "scripts/onedrive.sh",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "active-directory",
+   "group": "windows",
+   "group_name": "Windows programs",
+   "name": "Active Directory and Group Policy",
+   "description": "Join this computer to a Windows domain so people log on with their work accounts, and apply the domain's Group Policy (adsys). Afterwards, open \"Join a domain\" from the Start menu.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "apt:realmd",
+     "kind": "apt",
+     "name": "realmd",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:sssd",
+     "kind": "apt",
+     "name": "sssd",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:sssd-ad",
+     "kind": "apt",
+     "name": "sssd-ad",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:adcli",
+     "kind": "apt",
+     "name": "adcli",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:krb5-user",
+     "kind": "apt",
+     "name": "krb5-user",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:samba-common-bin",
+     "kind": "apt",
+     "name": "samba-common-bin",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:packagekit",
+     "kind": "apt",
+     "name": "packagekit",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:adsys",
+     "kind": "apt",
+     "name": "adsys",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "script",
+     "kind": "script",
+     "name": "active-directory",
+     "detail": "scripts/active-directory.sh",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "live-wallpapers",
+   "group": "windows",
+   "group_name": "Windows programs",
+   "name": "Live wallpapers",
+   "description": "Use videos as the desktop background (Smart Video Wallpaper Reborn): pauses when a window covers the desktop or on battery. Choose it in Desktop Background > Wallpaper type.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "apt:qml6-module-qtmultimedia",
+     "kind": "apt",
+     "name": "qml6-module-qtmultimedia",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:gstreamer1.0-plugins-good",
+     "kind": "apt",
+     "name": "gstreamer1.0-plugins-good",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:gstreamer1.0-libav",
+     "kind": "apt",
+     "name": "gstreamer1.0-libav",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "script",
+     "kind": "script",
+     "name": "live-wallpapers",
+     "detail": "scripts/live-wallpapers.sh",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "waydroid",
@@ -269,8 +1016,486 @@
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "repo",
+     "kind": "repo",
+     "name": "waydroid",
+     "detail": "https://repo.waydro.id",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:waydroid",
+     "kind": "apt",
+     "name": "waydroid",
+     "detail": "waydroid",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "google-play",
+   "group": "android",
+   "group_name": "Android apps",
+   "name": "Google Play for Android apps",
+   "description": "Sets up Waydroid's Android with Google Play, so you can install apps from the Play Store (downloads about 1 GB). Google asks you to register the device once: open \"Register Google Play\" from the Start menu.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [
+    "waydroid"
+   ],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "script",
+     "kind": "script",
+     "name": "google-play",
+     "detail": "scripts/google-play.sh",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "app-discord",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "Discord",
+   "description": "Voice, video and text chat for gaming communities and friends.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "on",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:com.discordapp.Discord",
+     "kind": "flatpak",
+     "name": "com.discordapp.Discord",
+     "detail": "Flathub",
+     "status": "on",
+     "ours": true
+    }
+   ]
+  },
+  {
+   "id": "app-spotify",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "Spotify",
+   "description": "Music and podcasts.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:com.spotify.Client",
+     "kind": "flatpak",
+     "name": "com.spotify.Client",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "app-chrome",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "Google Chrome",
+   "description": "Google's web browser.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:com.google.Chrome",
+     "kind": "flatpak",
+     "name": "com.google.Chrome",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "app-zoom",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "Zoom",
+   "description": "Video meetings.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:us.zoom.Zoom",
+     "kind": "flatpak",
+     "name": "us.zoom.Zoom",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "app-slack",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "Slack",
+   "description": "Team chat for work.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:com.slack.Slack",
+     "kind": "flatpak",
+     "name": "com.slack.Slack",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "app-telegram",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "Telegram",
+   "description": "Messaging with groups and channels.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:org.telegram.desktop",
+     "kind": "flatpak",
+     "name": "org.telegram.desktop",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "app-signal",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "Signal",
+   "description": "Private, encrypted messaging.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:org.signal.Signal",
+     "kind": "flatpak",
+     "name": "org.signal.Signal",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "app-element",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "Element",
+   "description": "Secure chat on Matrix.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:im.riot.Riot",
+     "kind": "flatpak",
+     "name": "im.riot.Riot",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "app-vlc",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "VLC",
+   "description": "Plays almost any video or audio file, DVD or stream.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:org.videolan.VLC",
+     "kind": "flatpak",
+     "name": "org.videolan.VLC",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "app-gimp",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "GIMP",
+   "description": "Photo editing and image manipulation.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:org.gimp.GIMP",
+     "kind": "flatpak",
+     "name": "org.gimp.GIMP",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "app-krita",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "Krita",
+   "description": "Digital painting and illustration.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:org.kde.krita",
+     "kind": "flatpak",
+     "name": "org.kde.krita",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "app-kdenlive",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "Kdenlive",
+   "description": "Video editing.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:org.kde.kdenlive",
+     "kind": "flatpak",
+     "name": "org.kde.kdenlive",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "app-blender",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "Blender",
+   "description": "3D modeling, animation and rendering.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:org.blender.Blender",
+     "kind": "flatpak",
+     "name": "org.blender.Blender",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "app-vscode",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "Visual Studio Code",
+   "description": "Microsoft's code editor.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:com.visualstudio.code",
+     "kind": "flatpak",
+     "name": "com.visualstudio.code",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "app-obsidian",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "Obsidian",
+   "description": "Notes and knowledge base in plain Markdown files.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:md.obsidian.Obsidian",
+     "kind": "flatpak",
+     "name": "md.obsidian.Obsidian",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "app-bitwarden",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "Bitwarden",
+   "description": "Password manager.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:com.bitwarden.desktop",
+     "kind": "flatpak",
+     "name": "com.bitwarden.desktop",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "app-qbittorrent",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "qBittorrent",
+   "description": "BitTorrent downloads.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:org.qbittorrent.qBittorrent",
+     "kind": "flatpak",
+     "name": "org.qbittorrent.qBittorrent",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
+   "id": "app-easyeffects",
+   "group": "apps",
+   "group_name": "Apps",
+   "name": "Easy Effects",
+   "description": "Equalizer and audio effects for speakers, headphones and microphones.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:com.github.wwmm.easyeffects",
+     "kind": "flatpak",
+     "name": "com.github.wwmm.easyeffects",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "containers",
@@ -281,8 +1506,28 @@
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "apt:distrobox",
+     "kind": "apt",
+     "name": "distrobox",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:podman",
+     "kind": "apt",
+     "name": "podman",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "virtual-machines",
@@ -293,8 +1538,28 @@
    "default": false,
    "removable": true,
    "restart": true,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "apt:virt-manager",
+     "kind": "apt",
+     "name": "virt-manager",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "script",
+     "kind": "script",
+     "name": "virtual-machines",
+     "detail": "scripts/virtual-machines.sh",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "app-tools",
@@ -305,8 +1570,36 @@
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:com.github.tchx84.Flatseal",
+     "kind": "flatpak",
+     "name": "com.github.tchx84.Flatseal",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "flatpak:io.github.flattool.Warehouse",
+     "kind": "flatpak",
+     "name": "io.github.flattool.Warehouse",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "flatpak:it.mijorus.gearlever",
+     "kind": "flatpak",
+     "name": "it.mijorus.gearlever",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "mission-center",
@@ -317,8 +1610,20 @@
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "flatpak:io.missioncenter.MissionCenter",
+     "kind": "flatpak",
+     "name": "io.missioncenter.MissionCenter",
+     "detail": "Flathub",
+     "status": "off",
+     "ours": false
+    }
+   ]
   },
   {
    "id": "hardinfo",
@@ -329,8 +1634,23 @@
    "default": false,
    "removable": true,
    "restart": false,
+   "available": true,
+   "needs": [],
    "status": "off",
-   "pending": null
+   "pending": null,
+   "components": [
+    {
+     "id": "apt:hardinfo2",
+     "kind": "apt",
+     "name": "hardinfo2",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    }
+   ]
   }
+ ],
+ "queue": [
+  "heroic"
  ]
 }
