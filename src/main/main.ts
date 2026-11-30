@@ -33,6 +33,9 @@ const backend: Backend = demo ? demoBackend(appRoot) : systemBackend;
 // Always dark (the celestial theme), so native scrollbars, menus and dialogs match.
 nativeTheme.themeSource = "dark";
 app.setName("VictoriOS Hub");
+// No GPU: a settings app doesn't need one, and Chromium's GPU code fails on some virtual
+// and older graphics (VMware's among them), which left the window drawn never and hidden.
+app.disableHardwareAcceleration();
 // One hub at a time: a second launch brings the first one forward.
 if (!screenshot && !app.requestSingleInstanceLock()) app.quit();
 
@@ -76,6 +79,8 @@ function createWindow() {
     if (screenshot) win?.showInactive();
     else win?.show();
   });
+  // Show it anyway if the first frame is slow, rather than run on invisibly.
+  if (!screenshot) setTimeout(() => { if (win && !win.isVisible()) win.show(); }, 3000);
 }
 
 ipcMain.handle("hub:list", () => backend.list());
@@ -126,6 +131,7 @@ ipcMain.on("hub:ready", async () => {
 
 app.on("second-instance", () => {
   if (win) {
+    if (!win.isVisible()) win.show();
     if (win.isMinimized()) win.restore();
     win.focus();
   }
