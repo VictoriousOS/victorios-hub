@@ -1,0 +1,14 @@
+# On a v* tag: build the .deb in Ubuntu 26.04 and publish it as a release, for the
+# VictoriOS apt repository (VictoriousOS/victorios-apt). The tag must be package.json's version.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    uses: VictoriousOS/victorios-apt/.github/workflows/release-deb.yml@main
+    with:
+      setup: apt-get install -y -qq nodejs npm dpkg-dev >/dev/null
+      build: sh build-deb.sh out
