@@ -42,7 +42,17 @@ export interface ThemeInfo {
   description: string;
   victorios: boolean;        // one of VictoriOS's own (Victorious) themes
   preview: string | null;    // data: URL
-  current: boolean;
+  current: boolean;          // this theme, or its other (light/dark) version, is the one in use
+  mode: "light" | "dark";
+  /** the theme's other version (dark for a light theme, light for a dark one), if it has one */
+  other: string | null;
+}
+
+/** Light or dark: the version of the current theme in use, and whether it has the other. */
+export interface ThemeMode {
+  mode: "light" | "dark";
+  theme: string;             // the current theme's name
+  canSwitch: boolean;
 }
 
 export interface Catalog {
@@ -82,5 +92,7 @@ export interface HubApi {
   openDiscover(): void;
   listThemes(): Promise<ThemeInfo[]>;
   applyTheme(id: string): Promise<void>;
+  themeMode(): Promise<ThemeMode>;
+  setThemeMode(mode: "light" | "dark"): Promise<ThemeMode>;
   close(): void;
 }

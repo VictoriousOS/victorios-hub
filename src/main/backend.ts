@@ -155,10 +155,10 @@ export function demoThemes(appRoot: string): ThemeInfo[] {
     }
   };
   return [
-    { id: "org.victorios.ten", name: "Victorious Ten", description: "The Windows 10 look: a dark taskbar with light windows, in VictoriOS colors.", victorios: true, preview: img("ten.jpg"), current: true },
-    { id: "org.victorios.eleven", name: "Victorious Eleven", description: "The Windows 11 look: light, rounded and airy.", victorios: true, preview: img("eleven.jpg"), current: false },
-    { id: "org.victorios.seven", name: "Victorious 7", description: "The Windows 7 look: glassy blue taskbar and window frames.", victorios: true, preview: img("seven.jpg"), current: false },
-    { id: "com.github.yeyushengfan258.We10XOS-dark", name: "We10XOS-dark", description: "We10XOS-dark theme for kde plasma", victorios: false, preview: null, current: false },
-    { id: "com.github.yeyushengfan258.Win11OS-light", name: "Win11OS-light", description: "Win11OS-light theme for kde plasma", victorios: false, preview: null, current: false },
+    { id: "org.victorios.ten", name: "Victorious Ten", description: "The Windows 10 look: a dark taskbar with light windows, in VictoriOS colors.", victorios: true, preview: img("ten.jpg"), current: true, mode: "light", other: "org.victorios.ten-dark" },
+    { id: "org.victorios.eleven", name: "Victorious Eleven", description: "The Windows 11 look: light, rounded and airy.", victorios: true, preview: img("eleven.jpg"), current: false, mode: "light", other: "org.victorios.eleven-dark" },
+    { id: "org.victorios.seven", name: "Victorious 7", description: "The Windows 7 look: glassy blue taskbar and window frames.", victorios: true, preview: img("seven.jpg"), current: false, mode: "light", other: null },
+    { id: "com.github.yeyushengfan258.We10XOS-dark", name: "We10XOS-dark", description: "We10XOS-dark theme for kde plasma", victorios: false, preview: null, current: false, mode: "dark", other: null },
+    { id: "com.github.yeyushengfan258.Win11OS-light", name: "Win11OS-light", description: "Win11OS-light theme for kde plasma", victorios: false, preview: null, current: false, mode: "light", other: "com.github.yeyushengfan258.Win11OS-dark" },
   ];
 }

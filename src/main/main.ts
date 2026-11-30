@@ -15,7 +15,7 @@ import { execFile, spawn } from "child_process";
 import * as fs from "fs";
 import * as path from "path";
 import { demoBackend, demoThemes, systemBackend, type Backend } from "./backend";
-import { applyTheme, listThemes } from "./themes";
+import { applyTheme, listThemes, setThemeMode, themeMode } from "./themes";
 
 const argv = process.argv.slice(1);
 const flag = (name: string) => argv.includes(name);
@@ -103,6 +103,13 @@ ipcMain.handle("hub:apply-theme", async (_e, id: unknown) => {
   if (typeof id !== "string" || !/^[\w.-]+$/.test(id)) throw new Error("bad theme id");
   if (demo) return;
   await applyTheme(id);
+});
+ipcMain.handle("hub:theme-mode", () =>
+  demo ? { mode: "light", theme: "Victorious Ten", canSwitch: true } : themeMode());
+ipcMain.handle("hub:set-theme-mode", async (_e, mode: unknown) => {
+  if (mode !== "light" && mode !== "dark") throw new Error("bad mode");
+  if (demo) return { mode, theme: "Victorious Ten", canSwitch: true };
+  return setThemeMode(mode);
 });
 ipcMain.on("hub:close", () => win?.close());
 ipcMain.on("hub:discover", () => {

@@ -1,8 +1,8 @@
 import { Badge, Box, Button, Flex, Heading, SimpleGrid, Spinner, Text } from "@chakra-ui/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
-import { FaCheck, FaStar } from "react-icons/fa6";
-import type { ThemeInfo } from "../../shared/types";
+import { FaCheck, FaMoon, FaStar, FaSun } from "react-icons/fa6";
+import type { ThemeInfo, ThemeMode } from "../../shared/types";
 import { hub } from "../hub";
 import { t } from "../i18n";
 
@@ -12,9 +12,26 @@ export function ThemesView() {
   const [themes, setThemes] = useState<ThemeInfo[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [mode, setMode] = useState<ThemeMode | null>(null);
 
-  const load = useCallback(async () => setThemes(await hub.listThemes()), []);
+  const load = useCallback(async () => {
+    const [ts, m] = await Promise.all([hub.listThemes(), hub.themeMode()]);
+    setThemes(ts);
+    setMode(m);
+  }, []);
   useEffect(() => { void load(); }, [load]);
+
+  const switchMode = async (m: "light" | "dark") => {
+    setBusy(m);
+    setError(null);
+    try {
+      setMode(await hub.setThemeMode(m));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(null);
+    }
+  };
 
   const apply = async (id: string) => {
     setBusy(id);
@@ -22,6 +39,7 @@ export function ThemesView() {
     try {
       await hub.applyTheme(id);
       setThemes((ts) => ts?.map((x) => ({ ...x, current: x.id === id })) ?? ts);
+      setMode(await hub.themeMode());
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -35,6 +53,7 @@ export function ThemesView() {
   return (
     <Box>
       {error && <Text color="orange.300" mb="4" fontSize="sm">{error}</Text>}
+      {mode && <ModeSwitch mode={mode} busy={busy} onSwitch={switchMode} />}
       <Section items={ours} busy={busy} onApply={apply} />
       {originals.length > 0 && (
         <>
@@ -44,6 +63,37 @@ export function ThemesView() {
         </>
       )}
     </Box>
+  );
+}
+
+// Light or dark, like Windows' "Choose your default app mode"
+function ModeSwitch({ mode, busy, onSwitch }: {
+  mode: ThemeMode; busy: string | null; onSwitch(m: "light" | "dark"): void;
+}) {
+  const option = (m: "light" | "dark", icon: React.ReactNode, label: string) => {
+    const on = mode.mode === m;
+    return (
+      <Button size="sm" rounded="full" variant={on ? "solid" : "ghost"} aria-pressed={on}
+              disabled={busy !== null || (!on && !mode.canSwitch)} onClick={() => !on && onSwitch(m)}
+              style={on ? { background: "linear-gradient(90deg, #6366f1, #8b5cf6)", color: "white" } : undefined}>
+        {busy === m ? <Spinner size="xs" /> : icon} {label}
+      </Button>
+    );
+  };
+  return (
+    <Flex mb="6" p="4" gap="4" align="center" wrap="wrap" rounded="2xl" bg="glass" backdropFilter="blur(20px)"
+          borderWidth="1px" borderColor="glassBorder">
+      <Box flex="1" minW="200px">
+        <Text fontWeight="semibold">{t("themeModeTitle")}</Text>
+        <Text fontSize="sm" color="fg.muted">
+          {mode.canSwitch ? t("themeModeNote") : t("themeModeNone").replace("{theme}", mode.theme || "?")}
+        </Text>
+      </Box>
+      <Flex gap="1" p="1" rounded="full" bg="blackAlpha.300">
+        {option("light", <FaSun />, t("themeLight"))}
+        {option("dark", <FaMoon />, t("themeDark"))}
+      </Flex>
+    </Flex>
   );
 }
 
