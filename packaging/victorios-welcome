@@ -1,0 +1,9 @@
+#!/bin/sh
+# First logon: open the VictoriOS Hub once per person, as the welcome screen.
+# Run with --force to show it again.
+set -eu
+done_file=${XDG_CONFIG_HOME:-$HOME/.config}/victorios/welcome-done
+[ "${1:-}" = --force ] || [ ! -e "$done_file" ] || exit 0
+mkdir -p "$(dirname "$done_file")"
+date > "$done_file"
+exec victorios-hub --welcome

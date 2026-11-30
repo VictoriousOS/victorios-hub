@@ -1,0 +1,10 @@
+# Electron's sandbox needs unprivileged user namespaces, which Ubuntu restricts to
+# programs with a profile like this one (the same as Ubuntu ships for Chrome and VS Code).
+abi <abi/4.0>,
+include <tunables/global>
+
+profile victorios-hub /usr/lib/victorios-hub/victorios-hub flags=(unconfined) {
+  userns,
+
+  include if exists <local/victorios-hub>
+}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=VictoriOS Hub
+GenericName=Turn features on or off
+Comment=Add Steam, controller drivers, Wine, Android apps and other features
+Exec=victorios-hub %U
+Icon=victorios-hub
+Terminal=false
+Categories=Settings;
+Keywords=features;optional;steam;gaming;games;drivers;nvidia;wine;windows;android;waydroid;controller;xbox;
+StartupWMClass=VictoriOS Hub

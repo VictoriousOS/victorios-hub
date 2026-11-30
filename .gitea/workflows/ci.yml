@@ -1,0 +1,39 @@
+name: ci
+
+# Every push / PR: build victorios-hub and victorios-features, install both in Ubuntu 26.04
+# and open the installed hub on a virtual display (tests/ci-test.sh). Needs a runner with
+# Docker, and the victorios repo checked out next to this one.
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          path: victorios-hub
+
+      - name: Checkout victorios (the victorios-features backend)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/victorios
+          path: victorios
+
+      - name: shellcheck
+        run: docker run --rm -v "$PWD/victorios-hub:/src:ro" -w /src koalaman/shellcheck:stable -x -s sh build-deb.sh tests/ci-test.sh packaging/victorios-welcome
+
+      - name: Build, install and run in Ubuntu 26.04
+        run: docker run --rm --privileged -v "$PWD:/w" -w /w/victorios-hub ubuntu:26.04 sh tests/ci-test.sh
+
+      - name: Keep the package and screenshots
+        uses: actions/upload-artifact@v3
+        with:
+          name: victorios-hub
+          path: |
+            victorios-hub/shots/

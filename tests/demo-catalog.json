@@ -1,0 +1,336 @@
+{
+ "groups": [
+  {
+   "id": "recommended",
+   "name": "Recommended",
+   "description": "Drivers, media support and updates. On by default."
+  },
+  {
+   "id": "games",
+   "name": "Games",
+   "description": "Steam, game launchers and tools for better performance."
+  },
+  {
+   "id": "controllers",
+   "name": "Controllers and peripherals",
+   "description": "Drivers and tools for game controllers, RGB lighting and gaming mice and keyboards."
+  },
+  {
+   "id": "windows",
+   "name": "Windows programs",
+   "description": "Run Windows programs, and the Microsoft-compatible apps people expect."
+  },
+  {
+   "id": "android",
+   "name": "Android apps",
+   "description": "Run Android apps in windows on the desktop."
+  },
+  {
+   "id": "tools",
+   "name": "System tools",
+   "description": "Containers, virtual machines and tools for managing apps and the system."
+  }
+ ],
+ "features": [
+  {
+   "id": "drivers",
+   "group": "recommended",
+   "group_name": "Recommended",
+   "name": "Recommended drivers",
+   "description": "Installs the drivers this computer needs that aren't open source, such as NVIDIA graphics or some Wi-Fi cards (ubuntu-drivers). Runs again when you turn it on later, e.g. after adding a graphics card.",
+   "default": true,
+   "removable": false,
+   "restart": true,
+   "status": "on",
+   "pending": null
+  },
+  {
+   "id": "codecs",
+   "group": "recommended",
+   "group_name": "Recommended",
+   "name": "Media codecs and Microsoft fonts",
+   "description": "Plays MP3, H.264, HEVC and other common formats, and adds Arial, Times New Roman and the other Microsoft core fonts so documents look right. Choosing it accepts the Microsoft core fonts license.",
+   "default": true,
+   "removable": true,
+   "restart": false,
+   "status": "on",
+   "pending": null
+  },
+  {
+   "id": "auto-updates",
+   "group": "recommended",
+   "group_name": "Recommended",
+   "name": "Update apps automatically",
+   "description": "Updates Flatpak apps once a day in the background, like Snap apps already are. (Security updates for the system install automatically either way.)",
+   "default": true,
+   "removable": true,
+   "restart": false,
+   "status": "on",
+   "pending": null
+  },
+  {
+   "id": "steam",
+   "group": "games",
+   "group_name": "Games",
+   "name": "Steam",
+   "description": "Valve's game store and launcher, with Proton to play Windows games, and the device rules for Steam controllers and VR headsets. Choosing it accepts the Steam Subscriber Agreement.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "gaming-tools",
+   "group": "games",
+   "group_name": "Games",
+   "name": "Gaming tools",
+   "description": "GameMode (more performance while a game runs), MangoHud (FPS and temperature overlay), Gamescope (Valve's game compositor: resolution scaling, frame limits, HDR), vkBasalt (sharpening and other effects) and GOverlay to set them up.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "partial",
+   "pending": null
+  },
+  {
+   "id": "lutris",
+   "group": "games",
+   "group_name": "Games",
+   "name": "Lutris",
+   "description": "One library for games from GOG, Epic, Ubisoft, EA, Battle.net, emulators and more, with install scripts for each.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "heroic",
+   "group": "games",
+   "group_name": "Games",
+   "name": "Heroic Games Launcher",
+   "description": "Plays your Epic Games, GOG and Amazon Prime Gaming libraries.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "off",
+   "pending": "on"
+  },
+  {
+   "id": "protonup",
+   "group": "games",
+   "group_name": "Games",
+   "name": "ProtonUp-Qt",
+   "description": "Installs and updates Proton-GE and other compatibility tools for Steam, Lutris and Heroic.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "obs",
+   "group": "games",
+   "group_name": "Games",
+   "name": "OBS Studio",
+   "description": "Record and stream your screen and games.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "xpadneo",
+   "group": "controllers",
+   "group_name": "Controllers and peripherals",
+   "name": "Xbox Bluetooth controllers (xpadneo)",
+   "description": "Full support for Xbox One and Series controllers over Bluetooth: rumble, triggers, battery level and correct button mapping. The driver is built for your kernel; with Secure Boot on, you may be asked to enroll a key at the next restart.",
+   "default": false,
+   "removable": true,
+   "restart": true,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "xone",
+   "group": "controllers",
+   "group_name": "Controllers and peripherals",
+   "name": "Xbox Wireless Adapter (xone)",
+   "description": "Driver for Microsoft's Xbox Wireless Adapter for Windows and for wired Xbox One and Series controllers. It downloads the adapter's firmware from Microsoft (Microsoft's terms of use apply). Older wired Xbox 360 controllers don't work while it is on.",
+   "default": false,
+   "removable": true,
+   "restart": true,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "input-remapper",
+   "group": "controllers",
+   "group_name": "Controllers and peripherals",
+   "name": "Input Remapper",
+   "description": "Remap buttons on mice, keyboards and controllers, per device.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "openrgb",
+   "group": "controllers",
+   "group_name": "Controllers and peripherals",
+   "name": "OpenRGB",
+   "description": "Control RGB lighting on motherboards, RAM, graphics cards, keyboards and mice from many brands in one app.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "openrazer",
+   "group": "controllers",
+   "group_name": "Controllers and peripherals",
+   "name": "OpenRazer",
+   "description": "Drivers for Razer keyboards, mice and headsets (lighting, DPI, battery). The driver is built for your kernel.",
+   "default": false,
+   "removable": true,
+   "restart": true,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "wine",
+   "group": "windows",
+   "group_name": "Windows programs",
+   "name": "Wine",
+   "description": "Run many Windows programs (.exe and .msi) directly: double-click them like on Windows. Includes Winetricks for extra Windows components.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "on",
+   "pending": null
+  },
+  {
+   "id": "bottles",
+   "group": "windows",
+   "group_name": "Windows programs",
+   "name": "Bottles",
+   "description": "Keeps each Windows program in its own ready-made Wine setup (a \"bottle\") for programs and games that need special settings.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "edge",
+   "group": "windows",
+   "group_name": "Windows programs",
+   "name": "Microsoft Edge",
+   "description": "Microsoft's browser, from Microsoft's own repository (updates with the system). Waterfox stays the default browser.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "onlyoffice",
+   "group": "windows",
+   "group_name": "Windows programs",
+   "name": "ONLYOFFICE",
+   "description": "An office suite that looks and works like Microsoft Office and keeps Word, Excel and PowerPoint files intact.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "onedrive",
+   "group": "windows",
+   "group_name": "Windows programs",
+   "name": "OneDrive sync",
+   "description": "Keeps a folder in sync with your Microsoft OneDrive (the open source onedrive client; sign in by running onedrive once in a terminal).",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "waydroid",
+   "group": "android",
+   "group_name": "Android apps",
+   "name": "Waydroid",
+   "description": "Runs Android apps in windows on the desktop, using a full Android system in a container. Downloads Android (about 1 GB) the first time you open it.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "containers",
+   "group": "tools",
+   "group_name": "System tools",
+   "name": "Distrobox",
+   "description": "Run apps from other Linux distributions (Arch, Fedora, ...) as if they were installed here, using Podman containers.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "virtual-machines",
+   "group": "tools",
+   "group_name": "System tools",
+   "name": "Virtual machines",
+   "description": "Virtual Machine Manager: run Windows or other systems in a window (KVM).",
+   "default": false,
+   "removable": true,
+   "restart": true,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "app-tools",
+   "group": "tools",
+   "group_name": "System tools",
+   "name": "App management tools",
+   "description": "Flatseal (what each Flatpak app may access), Warehouse (manage Flatpak apps and their data) and Gear Lever (add AppImage programs to the Start menu).",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "mission-center",
+   "group": "tools",
+   "group_name": "System tools",
+   "name": "Mission Center",
+   "description": "A Task Manager-style view of CPU, memory, disks, network, graphics cards and running apps.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "off",
+   "pending": null
+  },
+  {
+   "id": "hardinfo",
+   "group": "tools",
+   "group_name": "System tools",
+   "name": "HardInfo",
+   "description": "Detailed information about this computer's hardware, and benchmarks.",
+   "default": false,
+   "removable": true,
+   "restart": false,
+   "status": "off",
+   "pending": null
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to VictoriOS
+Comment=Choose the features to add to this computer (shown once)
+Exec=victorios-welcome
+Icon=victorios-hub
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2
