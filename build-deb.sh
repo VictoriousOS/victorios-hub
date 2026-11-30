@@ -15,7 +15,7 @@ PKG=$(mktemp -d)
 trap 'rm -rf "$PKG"' EXIT
 mkdir -p "$PKG/usr/lib" "$PKG/usr/bin"
 cp -a release/linux-unpacked "$PKG/usr/lib/victorios-hub"
-ln -s ../lib/victorios-hub/victorios-hub "$PKG/usr/bin/victorios-hub"
+install -m 755 packaging/victorios-hub "$PKG/usr/bin/victorios-hub"
 install -m 755 packaging/victorios-welcome "$PKG/usr/bin/victorios-welcome"
 install -D -m 644 packaging/victorios-hub.desktop "$PKG/usr/share/applications/victorios-hub.desktop"
 install -D -m 644 packaging/victorios-welcome.desktop "$PKG/etc/xdg/autostart/victorios-welcome.desktop"

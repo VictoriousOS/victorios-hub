@@ -27,6 +27,7 @@ step "install"
 apt-get install -y -qq /tmp/out/victorios-features_*_all.deb /tmp/out/victorios-hub_*_amd64.deb \
     >/tmp/apt.log 2>&1 || { tail -30 /tmp/apt.log; fail "install"; }
 [ -x /usr/bin/victorios-hub ] || fail "launcher"
+grep -q -- "--ozone-platform=x11" /usr/bin/victorios-hub || fail "launcher: not through X11"
 [ "$(stat -c %a /usr/lib/victorios-hub/chrome-sandbox)" = 4755 ] || fail "chrome-sandbox mode"
 desktop-file-validate /usr/share/applications/victorios-hub.desktop || fail "desktop file"
 desktop-file-validate /etc/xdg/autostart/victorios-welcome.desktop || fail "autostart file"

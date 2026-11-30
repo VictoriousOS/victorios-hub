@@ -1,0 +1,4 @@
+#!/bin/sh
+# Start the VictoriOS Hub through X11 (XWayland in a Wayland session): under native Wayland,
+# Electron's window sometimes never appears (seen on Kubuntu 26.04 in VMware).
+exec /usr/lib/victorios-hub/victorios-hub --ozone-platform=x11 "$@"
