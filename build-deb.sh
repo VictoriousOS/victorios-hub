@@ -36,7 +36,7 @@ Maintainer: VictoriOS contributors <noreply@victorios.invalid>
 Section: admin
 Priority: optional
 Installed-Size: $size
-Depends: victorios-features, pkexec | policykit-1, libgtk-3-0t64 | libgtk-3-0, libnss3, libasound2t64 | libasound2, libgbm1, libxshmfence1, libsecret-1-0, libxss1, libnotify4, xdg-utils
+Depends: victorios-features, victorios-themes, pkexec | policykit-1, libgtk-3-0t64 | libgtk-3-0, libnss3, libasound2t64 | libasound2, libgbm1, libxshmfence1, libsecret-1-0, libxss1, libnotify4, xdg-utils
 Description: VictoriOS Hub
  Turn VictoriOS features on or off: Steam and gaming tools, controller drivers,
  Wine and Windows apps, Android apps and system tools. Shown as the welcome
