@@ -1,7 +1,7 @@
 {
   "name": "victorios-hub",
   "productName": "VictoriOS Hub",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Turn VictoriOS features on or off: Steam, controller drivers, Wine, Android apps and more",
   "license": "MIT",
   "author": "VictoriOS contributors",
