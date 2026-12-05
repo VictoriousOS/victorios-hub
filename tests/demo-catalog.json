@@ -400,6 +400,38 @@
    ]
   },
   {
+   "id": "vram-boost",
+   "group": "games",
+   "group_name": "Games",
+   "name": "Video memory for the game in front",
+   "description": "Valve's fix for graphics cards with little video memory (8 GB or less): the game in front keeps its video memory and apps in the background give way, so games stutter less. Installs the newer Linux kernel it needs (7.3 or newer, Ubuntu's hardware enablement kernel) and two small services. For AMD and Intel Arc graphics; only shown on those computers.",
+   "default": false,
+   "removable": true,
+   "restart": true,
+   "available": true,
+   "needs": [],
+   "status": "off",
+   "pending": null,
+   "components": [
+    {
+     "id": "apt:victorios-vram-boost",
+     "kind": "apt",
+     "name": "victorios-vram-boost",
+     "detail": "VictoriOS",
+     "status": "off",
+     "ours": false
+    },
+    {
+     "id": "apt:linux-generic-hwe-26.04-edge",
+     "kind": "apt",
+     "name": "linux-generic-hwe-26.04-edge",
+     "detail": "Ubuntu",
+     "status": "off",
+     "ours": false
+    }
+   ]
+  },
+  {
    "id": "xpadneo",
    "group": "controllers",
    "group_name": "Controllers and devices",

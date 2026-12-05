@@ -6,7 +6,7 @@ import {
   FaNetworkWired, FaPaperPlane, FaPenNib, FaPlay, FaPuzzlePiece, FaRocket, FaRotate, FaServer,
   FaShieldHalved, FaSignal, FaSliders, FaSpotify, FaSteam, FaStore, FaToolbox, FaTv, FaUsers,
   FaVideo, FaWandMagicSparkles, FaWaveSquare, FaWindowRestore, FaWineGlass, FaComments, FaNoteSticky,
-  FaShip, FaSatelliteDish, FaUsb, FaCubes, FaPalette, FaClockRotateLeft, FaCircleInfo,
+  FaShip, FaSatelliteDish, FaUsb, FaCubes, FaPalette, FaClockRotateLeft, FaCircleInfo, FaMemory,
 } from "react-icons/fa6";
 
 // Group and feature icons. Brand marks are used only to name a third-party app (Steam,
@@ -38,6 +38,7 @@ export const featureIcons: Record<string, IconType> = {
   obs: FaVideo,
   sunshine: FaSatelliteDish,
   lact: FaSliders,
+  "vram-boost": FaMemory,
   xpadneo: FaGamepad,
   xone: FaGamepad,
   "input-remapper": FaKeyboard,
