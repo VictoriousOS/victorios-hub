@@ -14,7 +14,7 @@ import { app, BrowserWindow, ipcMain, nativeTheme, shell } from "electron";
 import { execFile, spawn } from "child_process";
 import * as fs from "fs";
 import * as path from "path";
-import { demoBackend, demoThemes, systemBackend, type Backend } from "./backend";
+import { demoBackend, demoPackages, demoThemes, installedPackages, systemBackend, type Backend } from "./backend";
 import { applyTheme, listThemes, setThemeMode, themeMode } from "./themes";
 
 const argv = process.argv.slice(1);
@@ -109,6 +109,13 @@ ipcMain.handle("hub:set-theme-mode", async (_e, mode: unknown) => {
   if (mode !== "light" && mode !== "dark") throw new Error("bad mode");
   if (demo) return { mode, theme: "Victorious Ten", canSwitch: true };
   return setThemeMode(mode);
+});
+// About VictoriOS: which of its packages are installed, and their versions
+ipcMain.handle("hub:packages", (_e, names: unknown) => {
+  if (!Array.isArray(names) || !names.every((n) => typeof n === "string" && /^[a-z0-9][a-z0-9.+-]*$/.test(n))) {
+    throw new Error("bad package list");
+  }
+  return demo ? demoPackages(names as string[]) : installedPackages(names as string[]);
 });
 ipcMain.on("hub:close", () => win?.close());
 ipcMain.on("hub:discover", () => {

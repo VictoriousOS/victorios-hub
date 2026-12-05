@@ -6,7 +6,7 @@ import {
   FaNetworkWired, FaPaperPlane, FaPenNib, FaPlay, FaPuzzlePiece, FaRocket, FaRotate, FaServer,
   FaShieldHalved, FaSignal, FaSliders, FaSpotify, FaSteam, FaStore, FaToolbox, FaTv, FaUsers,
   FaVideo, FaWandMagicSparkles, FaWaveSquare, FaWindowRestore, FaWineGlass, FaComments, FaNoteSticky,
-  FaShip, FaSatelliteDish, FaUsb, FaCubes, FaPalette, FaClockRotateLeft,
+  FaShip, FaSatelliteDish, FaUsb, FaCubes, FaPalette, FaClockRotateLeft, FaCircleInfo,
 } from "react-icons/fa6";
 
 // Group and feature icons. Brand marks are used only to name a third-party app (Steam,
@@ -22,6 +22,7 @@ export const groupIcons: Record<string, IconType> = {
   tools: FaToolbox,
   themes: FaPalette,
   queue: FaClockRotateLeft,
+  about: FaCircleInfo,
 };
 
 export const featureIcons: Record<string, IconType> = {

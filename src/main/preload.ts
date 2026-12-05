@@ -30,6 +30,7 @@ const api: HubApi & { screenshot: boolean; page: string; advanced: boolean; read
   applyTheme: (id) => ipcRenderer.invoke("hub:apply-theme", id),
   themeMode: () => ipcRenderer.invoke("hub:theme-mode"),
   setThemeMode: (mode) => ipcRenderer.invoke("hub:set-theme-mode", mode),
+  packages: (names) => ipcRenderer.invoke("hub:packages", names),
   close: () => ipcRenderer.send("hub:close"),
   ready: () => ipcRenderer.send("hub:ready"),
 };

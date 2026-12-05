@@ -94,5 +94,7 @@ export interface HubApi {
   applyTheme(id: string): Promise<void>;
   themeMode(): Promise<ThemeMode>;
   setThemeMode(mode: "light" | "dark"): Promise<ThemeMode>;
+  /** The installed version of each of these Debian packages (absent: not installed). */
+  packages(names: string[]): Promise<Record<string, string>>;
   close(): void;
 }

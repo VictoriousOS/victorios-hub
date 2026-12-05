@@ -63,6 +63,15 @@ const en = {
   retryNow: "Retry now",
   removeFromQueue: "Remove from queue",
   log: "Log",
+  about: "About VictoriOS",
+  aboutDescription: "What VictoriOS adds to Kubuntu, and where it comes from.",
+  aboutOwn: "Made for VictoriOS",
+  aboutOwnNote: "VictoriOS's own parts. Each one is open source, and its updates come from the VictoriOS software repository.",
+  aboutCommunity: "From the community",
+  aboutCommunityNote: "The projects VictoriOS is built on or ships as their authors made them. Thank you to everyone behind them.",
+  aboutInstalled: "Installed · {v}",
+  aboutNotInstalled: "Not installed",
+  aboutBy: "by {by} · {license}",
 };
 export type Key = keyof typeof en;
 
@@ -129,6 +138,15 @@ const es: Record<Key, string> = {
   retryNow: "Reintentar ahora",
   removeFromQueue: "Quitar de la cola",
   log: "Registro",
+  about: "Acerca de VictoriOS",
+  aboutDescription: "Lo que VictoriOS agrega a Kubuntu, y de dónde viene.",
+  aboutOwn: "Hecho para VictoriOS",
+  aboutOwnNote: "Las partes propias de VictoriOS. Todas son de código abierto y se actualizan desde el repositorio de software de VictoriOS.",
+  aboutCommunity: "De la comunidad",
+  aboutCommunityNote: "Los proyectos sobre los que se construye VictoriOS o que incluye tal como los hicieron sus autores. Gracias a todas las personas detrás de ellos.",
+  aboutInstalled: "Instalado · {v}",
+  aboutNotInstalled: "No instalado",
+  aboutBy: "por {by} · {license}",
 };
 
 const pt_BR: Record<Key, string> = {
@@ -194,6 +212,15 @@ const pt_BR: Record<Key, string> = {
   retryNow: "Tentar agora",
   removeFromQueue: "Remover da fila",
   log: "Log",
+  about: "Sobre o VictoriOS",
+  aboutDescription: "O que o VictoriOS acrescenta ao Kubuntu, e de onde vem.",
+  aboutOwn: "Feito para o VictoriOS",
+  aboutOwnNote: "As partes próprias do VictoriOS. Todas são de código aberto e recebem atualizações do repositório de software do VictoriOS.",
+  aboutCommunity: "Da comunidade",
+  aboutCommunityNote: "Os projetos sobre os quais o VictoriOS é feito ou que ele traz como os autores os fizeram. Obrigado a todos por trás deles.",
+  aboutInstalled: "Instalado · {v}",
+  aboutNotInstalled: "Não instalado",
+  aboutBy: "por {by} · {license}",
 };
 
 const de: Record<Key, string> = {
@@ -259,6 +286,15 @@ const de: Record<Key, string> = {
   retryNow: "Jetzt erneut versuchen",
   removeFromQueue: "Aus der Warteschlange entfernen",
   log: "Protokoll",
+  about: "Über VictoriOS",
+  aboutDescription: "Was VictoriOS zu Kubuntu hinzufügt und woher es kommt.",
+  aboutOwn: "Für VictoriOS gemacht",
+  aboutOwnNote: "Die eigenen Teile von VictoriOS. Alle sind Open Source und bekommen ihre Updates aus der Softwarequelle von VictoriOS.",
+  aboutCommunity: "Aus der Community",
+  aboutCommunityNote: "Die Projekte, auf denen VictoriOS aufbaut oder die es so mitbringt, wie ihre Autoren sie gemacht haben. Danke an alle, die dahinterstehen.",
+  aboutInstalled: "Installiert · {v}",
+  aboutNotInstalled: "Nicht installiert",
+  aboutBy: "von {by} · {license}",
 };
 
 const fr: Record<Key, string> = {
@@ -324,21 +360,31 @@ const fr: Record<Key, string> = {
   retryNow: "Réessayer maintenant",
   removeFromQueue: "Retirer de la file",
   log: "Journal",
+  about: "À propos de VictoriOS",
+  aboutDescription: "Ce que VictoriOS ajoute à Kubuntu, et d’où ça vient.",
+  aboutOwn: "Fait pour VictoriOS",
+  aboutOwnNote: "Les éléments propres à VictoriOS. Tous sont open source et reçoivent leurs mises à jour du dépôt de logiciels de VictoriOS.",
+  aboutCommunity: "De la communauté",
+  aboutCommunityNote: "Les projets sur lesquels VictoriOS est construit ou qu’il inclut tels que leurs auteurs les ont faits. Merci à toutes les personnes derrière eux.",
+  aboutInstalled: "Installé · {v}",
+  aboutNotInstalled: "Non installé",
+  aboutBy: "par {by} · {license}",
 };
 
 const tables: Record<string, Record<Key, string>> = { en, es, pt_BR, pt: pt_BR, de, fr };
 
-function pick(): Record<Key, string> {
+/** The entry of `options` for the person's language (keys like "es", "pt_BR"), else "en". */
+export function localized<T>(options: Record<string, T> & { en: T }): T {
   for (const tag of navigator.languages ?? [navigator.language]) {
     const norm = tag.replace("-", "_");
-    if (tables[norm]) return tables[norm];
+    if (options[norm] !== undefined) return options[norm];
     const base = norm.split("_")[0];
-    if (tables[base]) return tables[base];
+    if (options[base] !== undefined) return options[base];
   }
-  return en;
+  return options.en;
 }
 
-const table = pick();
+const table = localized(tables as Record<string, Record<Key, string>> & { en: Record<Key, string> });
 
 /** The text for a key, with {placeholders} filled in. */
 export function t(key: Key, vars: Record<string, string | number> = {}) {

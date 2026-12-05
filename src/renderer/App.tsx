@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { FaArrowUpRightFromSquare, FaMagnifyingGlass, FaTriangleExclamation } from "react-icons/fa6";
 import type { ApplyResult, Catalog, Feature } from "../shared/types";
+import { AboutView } from "./components/AboutView";
 import { ApplyOverlay, type ApplyState } from "./components/ApplyOverlay";
 import { QueueView } from "./components/QueueView";
 import { ChangesBar } from "./components/ChangesBar";
@@ -106,6 +107,7 @@ export default function App() {
       .map((g) => ({ ...g, count: count(g.id).length, on: count(g.id).filter(isOn).length }))
       .filter((g) => g.count > 0)
       .concat([{ id: "themes", name: t("themes"), description: t("themesDescription"), count: 0, on: 0 }])
+      .concat([{ id: "about", name: t("about"), description: t("aboutDescription"), count: 0, on: 0 }])
       .concat(advanced ? [{ id: "queue", name: t("queue"), description: t("queueDescription"),
                             count: catalog.queue?.length ?? 0, on: catalog.queue?.length ?? 0 }] : []);
   }, [catalog, advanced]);
@@ -157,7 +159,7 @@ export default function App() {
                 ) : null}
                 query={query} onQuery={setQuery} />
         <Box flex="1" overflowY="auto" px="8" pb="32" pt="2">
-          {hub.welcome && group !== "themes" && !query && catalog && (
+          {hub.welcome && group !== "themes" && group !== "about" && !query && catalog && (
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}>
               <Flex align="center" gap="3" mb="5" px="4" py="3" rounded="xl" bg="glass" borderWidth="1px"
                     borderColor="glassBorder" backdropFilter="blur(20px)" wrap="wrap">
@@ -168,6 +170,7 @@ export default function App() {
             </motion.div>
           )}
           {group === "themes" && !query ? <ThemesView /> :
+           group === "about" && !query ? <AboutView /> :
            group === "queue" && !query && catalog ? (
              <QueueView queue={catalog.queue ?? []} features={byId} onRetry={retryQueue} onRemove={unqueue} />
            ) :
@@ -185,7 +188,7 @@ export default function App() {
               </AnimatePresence>
             </SimpleGrid>
           )}
-          {catalog && visible.length === 0 && group !== "themes" && group !== "queue" && (
+          {catalog && visible.length === 0 && !["themes", "queue", "about"].includes(group) && (
             <Text color="fg.muted" textAlign="center" mt="16">{t("nothingFound", { q: query })}</Text>
           )}
         </Box>

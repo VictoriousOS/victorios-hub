@@ -162,3 +162,24 @@ export function demoThemes(appRoot: string): ThemeInfo[] {
     { id: "com.github.yeyushengfan258.Win11OS-light", name: "Win11OS-light", description: "Win11OS-light theme for kde plasma", victorios: false, preview: null, current: false, mode: "light", other: "com.github.yeyushengfan258.Win11OS-dark" },
   ];
 }
+
+/** The installed version of each package (dpkg-query; packages it doesn't know are left out). */
+export function installedPackages(names: string[]): Promise<Record<string, string>> {
+  return new Promise((resolve) => {
+    if (!names.length) return resolve({});
+    execFile("dpkg-query", ["-W", "-f", "${Package}\t${Version}\t${db:Status-Status}\n", ...names], (_err, stdout) => {
+      // dpkg-query exits 1 when some package is unknown, but still lists the others
+      const found: Record<string, string> = {};
+      for (const line of String(stdout ?? "").split("\n")) {
+        const [pkg, version, status] = line.split("\t");
+        if (pkg && version && status === "installed") found[pkg] = version;
+      }
+      resolve(found);
+    });
+  });
+}
+
+/** --demo: every package installed, at made-up versions. */
+export function demoPackages(names: string[]): Promise<Record<string, string>> {
+  return Promise.resolve(Object.fromEntries(names.map((n, i) => [n, `1.${i}.0`])));
+}

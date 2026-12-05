@@ -21,6 +21,7 @@ It's a night sky: a live starfield with twinkling stars at three depths, constel
 - **Animations:** with the desktop's "reduce animations" setting on, the sky stands still and transitions are skipped.
 - **Hardware and dependencies:** features for hardware the computer doesn't have (NVIDIA's open modules) aren't shown. Switching on a feature switches on what it needs (Google Play turns on Waydroid), and switching one off switches off what needs it, like the backend does.
 - **Themes:** applying one runs `plasma-apply-lookandfeel` for the person using the hub (no administrator needed). For a Victorious theme it also sets the Kvantum style and wallpaper its package names.
+- **About VictoriOS:** what VictoriOS adds to Kubuntu (the taskbar, Start menu, File Explorer, Control Panel, UAC, themes and the rest), with the installed version of each package and a link to its source, and the community projects it is built from, with their authors and licenses ([`src/renderer/about.ts`](src/renderer/about.ts)).
 - **Apps:** the Apps group lists popular Flathub apps, with a *More apps in Discover* button.
 - **Advanced mode** (the switch at the bottom of the sidebar, remembered):
   - Each feature card lists its parts: apt packages, release `.deb`s, Flathub apps, the repository it adds and its setup script, each with where it comes from and whether it is installed. Parts can be added or removed one by one (`victorios-features apply steam@apt:steam-devices`). A part that was installed before the feature is kept and can't be removed from here.
